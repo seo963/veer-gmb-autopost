@@ -32,6 +32,7 @@ from datetime import datetime, timedelta, timezone
 from pathlib import Path
 from urllib.parse import urlparse
 
+import time
 import requests
 import yaml
 from bs4 import BeautifulSoup
@@ -76,10 +77,18 @@ def today_ist():
     return datetime.now(IST).date()
 
 
-def get(url: str, **kw) -> requests.Response:
-    r = requests.get(url, headers=UA, timeout=40, **kw)
-    r.raise_for_status()
-    return r
+def get(url: str, tries: int = 3, **kw) -> requests.Response:
+    """Website kabhi slow ho ya jawab na de to 3 baar ruk-ruk kar dobara koshish."""
+    for n in range(1, tries + 1):
+        try:
+            r = requests.get(url, headers=UA, timeout=30, **kw)
+            r.raise_for_status()
+            return r
+        except requests.RequestException as e:
+            print(f"Website se jawab nahi mila ({n}/{tries}): {url} -> {e}")
+            if n == tries:
+                raise
+            time.sleep(20 * n)
 
 
 def clean_text(html: str) -> str:
