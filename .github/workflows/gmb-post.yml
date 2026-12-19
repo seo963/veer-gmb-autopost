@@ -1,0 +1,51 @@
+name: GMB auto post
+
+on:
+  schedule:
+    - cron: "30 4 * * *"   # roz 10:00 AM IST check; script khud dekhti hai ki aaj post ka din hai ya nahi
+  workflow_dispatch:
+    inputs:
+      force:
+        description: "Aaj hi post karo (din ka gap ignore)"
+        type: boolean
+        default: false
+
+permissions:
+  contents: write
+
+concurrency:
+  group: gmb-post
+  cancel-in-progress: false
+
+jobs:
+  post:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - run: pip install -r requirements.txt
+
+      - name: Post taiyar karo
+        run: python gmb_autopost.py prepare ${{ github.event.inputs.force == 'true' && '--force' || '' }}
+
+      - name: Image aur pending post save karo
+        run: |
+          git config user.name "gmb-bot"
+          git config user.email "gmb-bot@users.noreply.github.com"
+          for f in post-images pending.json; do git add -A "$f" 2>/dev/null || true; done
+          git diff --cached --quiet || (git commit -m "GMB: post taiyar" && git push)
+
+      - name: GMB par publish karo
+        env:
+          MAKE_WEBHOOK_URL: ${{ secrets.MAKE_WEBHOOK_URL }}
+        run: python gmb_autopost.py publish
+
+      - name: Record save karo
+        if: always()
+        run: |
+          for f in state.json posts_log.csv pending.json; do git add -A "$f" 2>/dev/null || true; done
+          git diff --cached --quiet || (git commit -m "GMB: post record" && git push)
