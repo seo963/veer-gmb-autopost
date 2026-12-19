@@ -46,6 +46,12 @@ LOG_FILE = ROOT / "posts_log.csv"
 IMG_DIR = ROOT / "post-images"
 
 IST = timezone(timedelta(hours=5, minutes=30))
+# GitHub ke servers par IPv6 nahi chalta, aur website (Hostinger) IPv6 address bhi deti hai.
+# Isliye sirf IPv4 se connect karo, warna "Network is unreachable" aata hai.
+import socket
+import urllib3.util.connection as _u3c
+_u3c.allowed_gai_family = lambda: socket.AF_INET
+
 UA = {"User-Agent": "Mozilla/5.0 (compatible; VeerGMBAutoPost/1.0)"}
 MAX_SUMMARY = 1500  # GBP limit
 
