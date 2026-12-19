@@ -1,0 +1,93 @@
+# Veer Elevator Solution: GMB auto-post settings
+# Is file ko badalne ke baad GitHub par commit karna (ya GitHub par hi edit karna).
+
+site: https://veerelevatorsolution.com
+
+# Har kitne din mein ek post (2 = alternate day)
+days_between_posts: 2
+
+# Pehli post kis type ki: product ya blog
+start_with: product
+
+# Post mein price (₹, lakh, Rs) aane do? false = nahi
+allow_prices: false
+
+# Products (isi order mein ek-ek karke post honge, list khatam hone par phir upar se).
+# keywords: har baar agla keyword use hoga (rotate). Description mein wo keyword hona hi chahiye.
+products:
+  - url: https://veerelevatorsolution.com/
+    keywords:
+      - lift company in ahmedabad
+      - elevator manufacturers
+      - elevator manufacturing company in ahmedabad
+
+  - url: https://veerelevatorsolution.com/bungalow-elevator/
+    keywords:
+      - bungalow lift in ahmedabad
+      - bungalow elevators
+      - bungalow elevator manufacturer
+
+  - url: https://veerelevatorsolution.com/home-elevator/
+    keywords:
+      - home elevator manufacturer
+      - home elevator installation
+      - best home elevator companies in ahmedabad
+
+  - url: https://veerelevatorsolution.com/home-lift-in-ahmedabad/
+    # Is page par abhi koi photo nahi hai, isliye ye skip hota hai. Page par photo lagao,
+    # ya yahan photo ka link do:  image: https://veerelevatorsolution.com/wp-content/uploads/....jpg
+    keywords:
+      - home lift in ahmedabad
+
+  - url: https://veerelevatorsolution.com/pitless-home-lift/
+    keywords:
+      - pitless elevators
+      - pitless home lift
+
+  - url: https://veerelevatorsolution.com/bungalow-lift-ahmedabad/
+    keywords:
+      - bungalow lift in ahmedabad
+
+  - url: https://veerelevatorsolution.com/passenger-elevator/
+    keywords:
+      - passenger lift manufacturer
+      - passenger elevator manufacturers
+      - passenger lift company in ahmedabad
+
+  - url: https://veerelevatorsolution.com/mrl-elevator/
+    keywords:
+      - mrl elevator
+      - mrl elevator manufacturer
+      - mrl elevator installation
+
+  - url: https://veerelevatorsolution.com/hospital-elevator/
+    keywords:
+      - hospital elevator
+      - hospital elevator manufacturer
+
+  - url: https://veerelevatorsolution.com/commercial-elevator/
+    keywords:
+      - commercial elevator manufacturer
+      - commercial lift manufacturers
+      - commercial elevator installation
+
+  - url: https://veerelevatorsolution.com/goods-elevator/
+    keywords:
+      - goods elevator manufacturer
+      - goods lift installation
+
+# Ye images kabhi post nahi hongi (logo, icons). File name ka koi bhi hissa likh sakte ho.
+skip_images:
+  - logo
+  - icon
+  - cropped-veer
+  - veer-elevator-amedabad
+  - veerelevatorahmedabad
+  - -banner-300x
+
+# Ye blogs GMB par post nahi honge (competitor naam, ya aisa product jo hum nahi banate)
+skip_blogs:
+  - https://veerelevatorsolution.com/blog/top-5-home-elevator-installers-in-ahmedabad/
+  - https://veerelevatorsolution.com/blog/different-types-of-panoramic-lifts-semi-circular-square-and-custom-solutions/
+  - https://veerelevatorsolution.com/blog/what-is-the-difference-between-a-freight-elevator-and-a-service-elevator/
+  - https://veerelevatorsolution.com/blog/avoiding-common-mistakes-when-installing-an-automobile-lift/
