@@ -1,18 +1,20 @@
 {
-  "last_post_date": "2026-12-23",
-  "next_type": "blog",
+  "last_post_date": "2026-12-25",
+  "next_type": "product",
   "product_index": 2,
   "product_button_next": "LEARN_MORE",
   "page_post_counts": {
     "https://veerelevatorsolution.com/": 1,
     "https://veerelevatorsolution.com/blog/home-lift-electricity-consumption/": 1,
-    "https://veerelevatorsolution.com/bungalow-elevator/": 1
+    "https://veerelevatorsolution.com/bungalow-elevator/": 1,
+    "https://veerelevatorsolution.com/blog/home-lift-cabin-designs/": 1
   },
   "page_last_image": {
     "https://veerelevatorsolution.com/": "passenger-elevatorr",
     "https://veerelevatorsolution.com/bungalow-elevator/": "bungalow-lift"
   },
   "blogs_posted": [
-    "https://veerelevatorsolution.com/blog/home-lift-electricity-consumption/"
+    "https://veerelevatorsolution.com/blog/home-lift-electricity-consumption/",
+    "https://veerelevatorsolution.com/blog/home-lift-cabin-designs/"
   ]
 }
